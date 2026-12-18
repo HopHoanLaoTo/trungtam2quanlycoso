@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trung tâm Huấn luyện Bồi dưỡng Nghiệp vụ &amp; Giáo dục Nghề nghiệp số 2</title>
+<style>
+  :root{
+    --green-900:#0d3d1f;
+    --green-800:#14532d;
+    --green-700:#166534;
+    --green-600:#15803d;
+    --green-100:#dcfce7;
+    --gold:#d4a017;
+    --red:#b91c1c;
+    --red-dark:#991b1b;
+    --blue-800:#1e3a8a;
+    --blue-700:#1d4ed8;
+    --blue-600:#2563eb;
+    --blue-100:#dbeafe;
+    --bg:#f3f4f6;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+    --shadow-lg:0 10px 25px rgba(0,0,0,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;
+    display:flex;flex-direction:column;position:relative;overflow-x:hidden;
+    transition:background .35s ease;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  input,select,textarea{font-family:inherit;font-size:14px}
+
+  /* ============ BACKGROUND THEMES & ANIMATIONS ============ */
+  #bgLayer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  header, main, footer{position:relative;z-index:2}
+
+  body.theme-dang{background:#fef2f2}
+  body.theme-dang header{background:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 60%,#dc2626 100%);border-bottom-color:#facc15}
+  body.theme-dang .page-card{border:1px solid #fecaca}
+  body.theme-dang .page-head h2, body.theme-dang .breadcrumb b{color:#991b1b}
+  body.theme-dang .party-section{border-left:5px solid #dc2626;background:#fffafa}
+  body.theme-dang .party-section h3{color:#991b1b}
+
+  body.theme-doan{background:#eff6ff}
+  body.theme-doan header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%);border-bottom-color:#60a5fa}
+  body.theme-doan .page-card{border:1px solid #bfdbfe}
+  body.theme-doan .page-head h2, body.theme-doan .breadcrumb b{color:#1d4ed8}
+  body.theme-doan .news-body h3{color:#1e3a8a}
+
+  body.theme-gacdem{background:linear-gradient(180deg,#050b1a 0%,#0f1b3d 55%,#1b2a52 100%)}
+  body.theme-gacdem .breadcrumb{color:#cbd5e1}
+  body.theme-gacdem .breadcrumb b{color:#fde047}
+  body.theme-gacdem .page-card{background:rgba(255,255,255,.94);backdrop-filter:blur(6px);box-shadow:0 12px 35px rgba(0,0,0,.45)}
+  .moon{
+    position:absolute;top:90px;right:8%;width:92px;height:92px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fffdf0 0%,#fef08a 55%,#f59e0b 100%);
+    box-shadow:0 0 40px 12px rgba(254,240,138,.45),0 0 90px 30px rgba(254,240,138,.2);
+    animation:moonRise 2.2s ease-out forwards, moonGlow 4s ease-in-out infinite alternate;
+  }
+  .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 2.5s ease-in-out infinite;box-shadow:0 0 6px rgba(255,255,255,.8)}
+  @keyframes moonRise{from{transform:translateY(80px) scale(.85);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+  @keyframes moonGlow{from{box-shadow:0 0 36px 10px rgba(254,240,138,.38),0 0 80px 25px rgba(254,240,138,.18)}to{box-shadow:0 0 52px 16px rgba(254,240,138,.58),0 0 110px 38px rgba(254,240,138,.28)}}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+
+  body.theme-tanggia{background:linear-gradient(180deg,#f0fdf4 0%,#dcfce7 100%)}
+  body.theme-tanggia .page-card{background:rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(20,83,45,.12)}
+  .branch-svg{position:absolute;bottom:-10px;width:280px;height:340px;opacity:.42;transform-origin:bottom center}
+  .branch-left{left:-25px;animation:branchGrowLeft 2.4s cubic-bezier(.22,1,.36,1) forwards, swayLeft 6s ease-in-out 2.4s infinite alternate}
+  .branch-right{right:-25px;transform:scaleX(-1);animation:branchGrowRight 2.6s cubic-bezier(.22,1,.36,1) forwards, swayRight 6.5s ease-in-out 2.6s infinite alternate}
+  @keyframes branchGrowLeft{from{transform:scale(0.15) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:.42}}
+  @keyframes branchGrowRight{from{transform:scaleX(-1) scale(0.15) rotate(-18deg);opacity:0}to{transform:scaleX(-1) scale(1) rotate(0deg);opacity:.42}}
+  @keyframes swayLeft{from{transform:rotate(0deg)}to{transform:rotate(3.5deg)}}
+  @keyframes swayRight{from{transform:scaleX(-1) rotate(0deg)}to{transform:scaleX(-1) rotate(3.5deg)}}
+
+  /* ============ HEADER ============ */
+  header{
+    background:linear-gradient(135deg,var(--green-900) 0%,var(--green-700) 60%,var(--green-600) 100%);
+    color:#fff;position:sticky;top:0;z-index:100;
+    box-shadow:0 2px 12px rgba(0,0,0,.25);border-bottom:3px solid var(--gold);
+    transition:background .35s ease,border-color .35s ease;
+  }
+  .header-inner{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+  .logo{
+    width:62px;height:62px;border-radius:12px;background:#fff;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px;
+    box-shadow:0 0 0 2px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.4);
+    cursor:pointer;transition:transform .15s;border:2px solid var(--gold);flex-shrink:0;
+  }
+  .logo img{width:100%;height:100%;object-fit:contain;display:block}
+  .logo:hover{transform:scale(1.06)}
+  .brand-title{display:flex;flex-direction:column;max-width:420px}
+  .brand-title .t1{font-size:15px;font-weight:800;letter-spacing:.2px;line-height:1.25}
+  .brand-title .t2{font-size:11px;color:var(--green-100);margin-top:2px;letter-spacing:.3px}
+  .inline-logo{width:20px;height:20px;object-fit:contain;vertical-align:middle;border-radius:3px;display:inline-block}
+  .title-logo{width:30px;height:30px;object-fit:contain;vertical-align:middle;border-radius:4px;display:inline-block}
+
+  /* Dropdown */
+  .dropdown{position:relative;display:inline-block}
+  .dropdown-trigger{
+    display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.3);color:#fff;padding:9px 14px;border-radius:9px;
+    font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .15s;max-width:300px;
+  }
+  .dropdown-trigger:hover{background:rgba(255,255,255,.22)}
+  .dropdown-trigger.light{background:#fff;color:var(--green-900);border:1.5px solid var(--green-700)}
+  .dropdown-trigger.light:hover{background:var(--green-100)}
+  .dropdown-trigger .label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px;text-align:left}
+  .dropdown-trigger .caret{transition:transform .2s;font-size:10px}
+  .dropdown.open .dropdown-trigger .caret{transform:rotate(180deg)}
+  .dropdown-panel{
+    position:absolute;top:calc(100% + 8px);left:0;min-width:280px;max-width:420px;max-height:65vh;overflow-y:auto;
+    background:#fff;color:var(--text);border-radius:12px;box-shadow:var(--shadow-lg);border:1px solid var(--border);
+    padding:8px;display:none;z-index:200;
+  }
+  .dropdown.open .dropdown-panel{display:block;animation:ddFade .15s ease}
+  .dropdown.right .dropdown-panel{left:auto;right:0}
+  @keyframes ddFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+  /* Trees */
+  .tree-node{padding-left:0}
+  .tree-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:13.5px;cursor:pointer;user-select:none}
+  .tree-item:hover{background:var(--green-100)}
+  .tree-item .tog{width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;transition:transform .15s;flex-shrink:0}
+  .tree-item.expanded > .tog{transform:rotate(90deg)}
+  .tree-item .ico{font-size:14px}
+  .tree-item .nm-wrap{flex:1;display:flex;flex-direction:column}
+  .tree-item .nm{font-weight:500}
+  .tree-item .sub-status{font-size:11px;margin-top:2px;font-weight:600}
+  .tree-item .sub-status.on{color:#15803d}
+  .tree-item .sub-status.off{color:#6b7280}
+  .tree-item.leaf.selected{background:var(--green-100);color:var(--green-800);font-weight:700}
+  .tree-children{display:none}
+  .tree-node.expanded > .tree-children{display:block}
+  .tree-children .tree-node{border-left:2px dashed var(--border);margin-left:14px;padding-left:6px}
+
+  .util-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+  .util-item:hover{background:var(--green-100)}
+  .util-item.active{background:var(--green-100);color:var(--green-800);font-weight:700}
+  .util-item .ico{font-size:17px;width:22px;text-align:center}
+  .util-item .nm{flex:1;font-weight:500}
+  .util-item .arrow{color:var(--muted);font-size:11px;transition:transform .15s}
+  .util-item.expanded .arrow{transform:rotate(90deg)}
+  .util-children{display:none;padding-left:12px}
+  .util-children.open{display:block}
+  .util-sub{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 24px;border-radius:8px;font-size:13.5px;cursor:pointer;border-left:2px solid transparent;margin-left:6px}
+  .util-sub:hover{background:var(--green-100);border-left-color:var(--green-600)}
+  .util-sub.active{background:var(--green-100);border-left-color:var(--green-700);font-weight:700;color:var(--green-800)}
+
+  .spacer{flex:1}
+
+  /* ============ MAIN ============ */
+  main{flex:1;max-width:1400px;width:100%;margin:0 auto;padding:20px}
+  .breadcrumb{font-size:13px;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .breadcrumb .sep{opacity:.5}
+  .breadcrumb b{color:var(--green-800)}
+
+  .hero{background:linear-gradient(120deg,var(--green-800),var(--green-600));color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:22px;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;right:-40px;top:-40px;width:220px;height:220px;background:radial-gradient(circle,rgba(212,160,23,.35),transparent 70%);border-radius:50%}
+  .hero h1{font-size:24px;margin-bottom:8px;letter-spacing:.3px}
+  .hero p{font-size:14.5px;opacity:.92;line-height:1.6;max-width:820px}
+  .hero .stats{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
+  .hero .stat .v{font-size:26px;font-weight:900;color:var(--gold)}
+  .hero .stat .k{font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.5px}
+
+  .section-title{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:19px;font-weight:800;color:var(--green-800)}
+  .section-title::before{content:'';width:5px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--green-700))}
+
+  .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .news-card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;cursor:pointer;border:1px solid var(--border);display:flex;flex-direction:column}
+  .news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .news-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;position:relative;overflow:hidden}
+  .news-thumb img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+  .news-thumb .fallback-ico{position:absolute;z-index:0}
+  .news-thumb .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600;z-index:2}
+  .news-body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+  .news-body h3{font-size:15px;line-height:1.35;margin-bottom:7px;color:var(--green-900)}
+  .news-body p{font-size:13px;color:var(--muted);line-height:1.55;flex:1}
+  .news-meta{font-size:11.5px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between}
+
+  /* Gallery 2 ảnh vườn */
+  .garden-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .garden-photo{
+    border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#f3f4f6;
+    display:flex;flex-direction:column;
+  }
+  .garden-photo img{width:100%;height:230px;object-fit:cover;display:block;background:#e5e7eb}
+  .garden-photo .cap{padding:8px 12px;font-size:13px;font-weight:600;color:#374151;background:#fff;text-align:center}
+  .garden-link{
+    color:var(--green-700);font-weight:700;text-decoration:underline;cursor:pointer;
+    display:inline-flex;align-items:center;gap:4px;
+  }
+  .garden-link:hover{color:var(--green-900)}
+
+  .page-card{background:var(--card);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);border:1px solid var(--border)}
+  .page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .page-head h2{font-size:20px;color:var(--green-800);display:flex;align-items:center;gap:10px}
+  .page-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+  .stat-card{background:linear-gradient(135deg,#fff,#f0fdf4);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .stat-card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+  .stat-card .v{font-size:24px;font-weight:900;color:var(--green-700);margin-top:4px}
+  .stat-card .u{font-size:12px;color:var(--muted);margin-left:3px;font-weight:500}
+
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:14px;background:#f9fafb;border-radius:10px;border:1px solid var(--border)}
+  .filter-field{display:flex;flex-direction:column;gap:4px;min-width:150px;flex:1}
+  .filter-field label{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+  .filter-field input,.filter-field select{padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;background:#fff;outline:none;transition:border .15s}
+  .filter-field input:focus,.filter-field select:focus{border-color:var(--green-600);box-shadow:0 0 0 3px var(--green-100)}
+  .filter-field.search{flex:2;min-width:220px}
+
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:9px;font-size:13.5px;font-weight:700;transition:all .15s;white-space:nowrap}
+  .btn-primary{background:var(--green-700);color:#fff}
+  .btn-primary:hover{background:var(--green-800)}
+  .btn-gold{background:var(--gold);color:#3a2a00}
+  .btn-gold:hover{filter:brightness(.95)}
+  .btn-outline{background:#fff;color:var(--green-800);border:1.5px solid var(--green-700)}
+  .btn-outline:hover{background:var(--green-100)}
+  .btn-sm{padding:6px 11px;font-size:12.5px;border-radius:7px}
+  .btn-ghost{background:transparent;color:var(--muted)}
+  .btn-ghost:hover{background:#f3f4f6;color:var(--text)}
+
+  .table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;min-width:900px}
+  thead th{background:var(--green-800);color:#fff;text-align:left;padding:11px 12px;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;position:sticky;top:0}
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f0fdf4}
+  tbody tr:nth-child(even){background:#fafafa}
+  tbody tr:nth-child(even):hover{background:#f0fdf4}
+
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .badge-good{background:#dcfce7;color:#166534}
+  .badge-mid{background:#fef9c3;color:#854d0e}
+  .badge-poor{background:#fee2e2;color:#991b1b}
+  .badge-info{background:#dbeafe;color:#1e40af}
+  .badge-l1{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+  .badge-l2{background:#dbeafe;color:#1e3a8a;border:1px solid #93c5fd}
+  .badge-l3{background:#fef9c3;color:#854d0e;border:1px solid #fde047}
+  .badge-l4{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+  .badge-none{background:#f3f4f6;color:#6b7280;border:1px dashed #d1d5db}
+
+  .guard-chip{display:inline-block;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;padding:2px 8px;border-radius:12px;font-size:12px;margin:2px 3px 2px 0;font-weight:600}
+
+  .month-note{
+    font-size:13px;color:#374151;background:#f0fdf4;border:1px solid #bbf7d0;
+    padding:10px 14px;border-radius:9px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+
+  .party-section{border:1px solid #fecaca;border-radius:12px;padding:18px;margin-bottom:18px;background:#fff;border-left:5px solid var(--red)}
+  .party-section h3{font-size:16.5px;color:var(--red-dark);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .party-item{padding:12px 14px;border-radius:9px;background:#fff;border:1px solid #fee2e2;margin-bottom:10px}
+  .party-item:last-child{margin-bottom:0}
+  .party-item .pi-title{font-weight:700;color:#7f1d1d;margin-bottom:4px;font-size:14.5px}
+  .party-item .pi-desc{font-size:13.5px;color:#374151;line-height:1.55}
+  .party-item .pi-meta{font-size:12px;color:#991b1b;margin-top:6px;opacity:.8}
+
+  .empty{text-align:center;padding:50px 20px;color:var(--muted)}
+  .empty .ico{font-size:48px;margin-bottom:10px;opacity:.5}
+  .empty p{font-size:14px}
+
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+  .modal-backdrop.open{display:flex;animation:ddFade .2s}
+  .modal{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+  .modal-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;border-radius:16px 16px 0 0;z-index:1}
+  .modal-head h3{font-size:17px;color:var(--green-800)}
+  .modal-close{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted)}
+  .modal-close:hover{background:#f3f4f6;color:var(--text)}
+  .modal-body{padding:20px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-field{display:flex;flex-direction:column;gap:5px}
+  .form-field.full{grid-column:1 / -1}
+  .form-field label{font-size:12.5px;font-weight:700;color:#374151}
+  .form-field label .req{color:var(--red)}
+  .form-field input,.form-field select,.form-field textarea{padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;transition:border .15s;background:#fff}
+  .form-field textarea{resize:vertical;min-height:70px}
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--green-600);box-shadow:0 0 0 3px var(--green-100)}
+  .modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:#fff;border-radius:0 0 16px 16px}
+
+  .toast{position:fixed;bottom:24px;right:24px;z-index:2000;background:var(--green-800);color:#fff;padding:13px 20px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);transform:translateY(120px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:9px}
+  .toast.show{transform:translateY(0);opacity:1}
+  .toast.error{background:var(--red)}
+
+  footer{background:var(--green-900);color:#cbd5e1;padding:22px 20px;margin-top:30px;text-align:center;font-size:12.5px;border-top:3px solid var(--gold)}
+  footer b{color:var(--gold)}
+
+  @media(max-width:900px){
+    .brand-title{display:none}
+    .header-inner{gap:8px}
+    .dropdown-trigger .label{max-width:130px}
+    .form-grid,.garden-gallery{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .header-inner{padding:8px 12px}
+    .logo{width:50px;height:50px}
+    main{padding:14px}
+    .hero{padding:18px}
+    .hero h1{font-size:19px}
+    .hero .stats{gap:16px}
+    .branch-svg{width:170px;height:210px}
+  }
+</style>
+</head>
+<body>
+
+<div id="bgLayer"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo" onclick="goHome()" title="Về trang chủ">
+        <img src="logo-cscd.png" alt="Logo Cảnh sát Cơ động">
+      </div>
+      <div class="brand-title">
+        <span class="t1">Trung tâm Huấn luyện, Bồi dưỡng Nghiệp vụ &amp; Giáo dục Nghề nghiệp số 2</span>
+        <span class="t2">Bộ Tư lệnh Cảnh sát Cơ động — Hệ thống Quản lý học viên</span>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dropdown right" id="utilDropdown">
+      <button class="dropdown-trigger" onclick="toggleDropdown('utilDropdown',event)">
+        <span>⚙️</span>
+        <span class="label">Tiện ích</span>
+        <span class="caret">▼</span>
+      </button>
+      <div class="dropdown-panel" id="utilPanel" style="min-width:250px"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="breadcrumb" id="breadcrumb"></div>
+  <div id="mainContent"></div>
+</main>
+
+<footer>
+  <b>Trung tâm Huấn luyện, Bồi dưỡng Nghiệp vụ &amp; Giáo dục Nghề nghiệp số 2</b><br>
+  Bộ Tư lệnh Cảnh sát Cơ động — Hệ thống Quản lý học viên • © 2026
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+1. CÂY ĐƠN VỊ & CÂY TIỆN ÍCH
+   ========================================================= */
+function buildDaiDoi(code, name){
+  return {
+    id: code, name, icon:'⚔️',
+    children: [1,2,3].map(tdn => {
+      const base = (tdn - 1) * 3;
+      return {
+        id: `${code}_td${tdn}`, name: `Trung đội ${tdn}`, icon:'🎖️',
+        children: [1,2,3].map(i => ({ id:`${code}_td${tdn}_tdoi${base+i}`, name:`Tiểu đội ${base+i}`, icon:'👥' }))
+      };
+    })
+  };
+}
+
+const UNIT_TREE = [
+  { id:'td1', name:'Tiểu đoàn 1', icon:'🛡️', children:[
+      buildDaiDoi('td1_dd1','Đại đội 1'), buildDaiDoi('td1_dd2','Đại đội 2'),
+      buildDaiDoi('td1_dd3','Đại đội 3'), buildDaiDoi('td1_dd4','Đại đội 4'), buildDaiDoi('td1_dd6','Đại đội 6'),
+  ]},
+  { id:'td2', name:'Tiểu đoàn 2', icon:'🛡️', children:[
+      buildDaiDoi('td2_dd5','Đại đội 5'), buildDaiDoi('td2_dd7','Đại đội 7'),
+  ]}
+];
+
+const UTIL_TREE = [
+  { id:'theLuc',   name:'Thể lực, sức khỏe',           icon:'💪' },
+  { id:'phanLoai', name:'Đánh giá phân loại học viên', icon:'📊' },
+  { id:'tangGia',  name:'Tăng gia',                    icon:'🌱' },
+  { id:'gacDem',   name:'Gác đêm',                     icon:'🌙' },
+  { id:'chinhTri', name:'Chính trị', icon:'🚩', children:[
+      { id:'ct_doan', name:'Đoàn Thanh niên', iconImg:'logo-doan.png' },
+      { id:'ct_dang', name:'Đảng',            iconImg:'logo-dang.png' },
+  ]},
+];
+
+/* =========================================================
+2. DỮ LIỆU MẪU & ẢNH
+   ========================================================= */
+/* Ảnh của Vườn A1 thuộc Đại đội 1 (bạn tự thêm 2 file ảnh cùng thư mục HTML) */
+const GARDEN_IMAGES = {
+  'Vườn A1': [
+    { src: 'vuon-c1-1.jpg', caption: 'Vườn A1 (Đại đội 1) — Ảnh 1' },
+    { src: 'vuon-c1-2.jpg', caption: 'Vườn A1 (Đại đội 1) — Ảnh 2' }
+  ]
+};
+
+const SEED_RECORDS = [
+  { id:1, date:'2026-12-10', unit:'Tiểu đoàn 1 › Đại đội 1', area:'Vườn A1',   type:'Rau xanh',   item:'Rau muống', qty:45,  unitM:'kg',  status:'Tốt',        person:'Nguyễn Văn An', note:'Thu hoạch đợt 1' },
+  { id:2, date:'2026-12-11', unit:'Tiểu đoàn 1 › Đại đội 2', area:'Chuồng B1', type:'Chăn nuôi',  item:'Gà thịt',   qty:80,  unitM:'con', status:'Tốt',        person:'Lê Văn Cường',  note:'Xuất chuồng đợt 2' },
+  { id:3, date:'2026-12-12', unit:'Tiểu đoàn 1 › Đại đội 3', area:'Ao C1',     type:'Thủy sản',   item:'Cá rô phi', qty:120, unitM:'kg',  status:'Trung bình', person:'Phạm Văn Dũng', note:'Cần bổ sung thức ăn' },
+  { id:4, date:'2026-12-14', unit:'Tiểu đoàn 2 › Đại đội 5', area:'Vườn D1',   type:'Cây ăn quả', item:'Chuối',     qty:25,  unitM:'kg',  status:'Tốt',        person:'Hoàng Văn Em',  note:'' },
+  { id:5, date:'2026-12-15', unit:'Tiểu đoàn 2 › Đại đội 7', area:'Vườn D2',   type:'Rau xanh',   item:'Rau cải',   qty:38,  unitM:'kg',  status:'Tốt',        person:'Vũ Văn Phong',  note:'Năng suất cao' },
+];
+
+const SEED_THELUC = [
+  { id:1, unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', name:'Nguyễn Văn An',  height:172, weight:65, run100:'12.8', run1500:'05:25', pullup:12, health:'Tốt',        note:'Đạt tiêu chuẩn' },
+  { id:2, unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', name:'Trần Minh Tuấn', height:169, weight:62, run100:'13.2', run1500:'05:40', pullup:10, health:'Tốt',        note:'' },
+  { id:3, unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', name:'Lê Hoàng Nam',   height:175, weight:68, run100:'13.5', run1500:'06:05', pullup:8,  health:'Trung bình', note:'Cần rèn thêm sức bền' },
+  { id:4, unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 2 › Tiểu đội 4', name:'Trần Văn Bình',  height:170, weight:64, run100:'12.9', run1500:'05:30', pullup:11, health:'Tốt',        note:'' },
+  { id:5, unit:'Tiểu đoàn 1 › Đại đội 2 › Trung đội 1 › Tiểu đội 2', name:'Lê Văn Cường',   height:174, weight:70, run100:'13.0', run1500:'05:50', pullup:9,  health:'Tốt',        note:'' },
+  { id:6, unit:'Tiểu đoàn 2 › Đại đội 5 › Trung đội 2 › Tiểu đội 5', name:'Hoàng Văn Em',   height:168, weight:59, run100:'14.1', run1500:'06:20', pullup:6,  health:'Yếu',        note:'Theo dõi thể lực' },
+];
+
+const SEED_GACDEM = [
+  { id:1, date:'2026-12-17', unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1', startTime:'22:00', endTime:'00:00', dutyStudent:'Học viên Nguyễn Văn An', guards:'Trần Minh Tuấn, Lê Hoàng Nam, Đỗ Văn Khoa', location:'Cổng chính',     note:'Bàn giao đúng giờ' },
+  { id:2, date:'2026-12-17', unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 2', startTime:'00:00', endTime:'02:00', dutyStudent:'Học viên Trần Văn Bình', guards:'Phạm Văn Dũng, Lê Văn Cường, Bùi Minh Đức', location:'Kho vũ khí',     note:'' },
+  { id:3, date:'2026-12-17', unit:'Tiểu đoàn 2 › Đại đội 5 › Trung đội 1', startTime:'02:00', endTime:'04:00', dutyStudent:'Học viên Hoàng Văn Em',  guards:'Vũ Văn Phong, Đặng Văn Giang, Ngô Văn Inh', location:'Khu doanh trại', note:'' },
+];
+
+const SEED_PHANLOAI = [
+  { id:1, month:'2026-11', name:'Nguyễn Văn An',  unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', w1:1, w2:1, w3:1, w4:1, note:'Gương mẫu' },
+  { id:2, month:'2026-11', name:'Trần Minh Tuấn', unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', w1:1, w2:2, w3:1, w4:2, note:'Chấp hành tốt' },
+  { id:3, month:'2026-11', name:'Lê Hoàng Nam',   unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', w1:2, w2:3, w3:2, w4:2, note:'Cần giữ vững kỷ luật' },
+  { id:4, month:'2026-11', name:'Trần Văn Bình',  unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 2 › Tiểu đội 4', w1:2, w2:1, w3:2, w4:1, note:'' },
+  { id:5, month:'2026-11', name:'Hoàng Văn Em',   unit:'Tiểu đoàn 2 › Đại đội 5 › Trung đội 2 › Tiểu đội 5', w1:3, w2:4, w3:3, w4:3, note:'Cần nhắc nhở thêm' },
+  { id:6,  month:'2026-12', name:'Nguyễn Văn An',  unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', w1:1, w2:1, w3:0, w4:0, note:'Tích cực' },
+  { id:7,  month:'2026-12', name:'Trần Minh Tuấn', unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', w1:2, w2:1, w3:0, w4:0, note:'' },
+  { id:8,  month:'2026-12', name:'Lê Hoàng Nam',   unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 1 › Tiểu đội 1', w1:2, w2:2, w3:0, w4:0, note:'' },
+  { id:9,  month:'2026-12', name:'Trần Văn Bình',  unit:'Tiểu đoàn 1 › Đại đội 1 › Trung đội 2 › Tiểu đội 4', w1:1, w2:2, w3:0, w4:0, note:'' },
+  { id:10, month:'2026-12', name:'Lê Văn Cường',   unit:'Tiểu đoàn 1 › Đại đội 2 › Trung đội 1 › Tiểu đội 2', w1:3, w2:2, w3:0, w4:0, note:'' },
+  { id:11, month:'2026-12', name:'Hoàng Văn Em',   unit:'Tiểu đoàn 2 › Đại đội 5 › Trung đội 2 › Tiểu đội 5', w1:4, w2:3, w3:0, w4:0, note:'Đang theo dõi' },
+];
+
+const YOUTH_ACTIVITIES = [
+  { tag:'Dân vận', color:'linear-gradient(135deg,#1e3a8a,#2563eb)', icon:'🤝',
+    title:'Chiến dịch Dân vận — Giúp đỡ nhân dân địa phương',
+    excerpt:'Đoàn viên, thanh niên tham gia dọn dẹp vệ sinh môi trường, tu sửa đường giao thông nông thôn và thăm hỏi gia đình chính sách trên địa bàn đóng quân.', date:'12/2026' },
+  { tag:'Phong trào', color:'linear-gradient(135deg,#1d4ed8,#3b82f6)', icon:'🔥',
+    title:'Phong trào "Thanh niên CSCĐ rèn đức, luyện tài"',
+    excerpt:'Phát động thi đua chấp hành nghiêm điều lệnh, tăng cường rèn luyện thể lực và xây dựng nếp sống chính quy trong toàn Đoàn cơ sở.', date:'12/2026' },
+  { tag:'Cuộc thi', color:'linear-gradient(135deg,#0284c7,#38bdf8)', icon:'🏆',
+    title:'Cuộc thi Tìm hiểu pháp luật và truyền thống lực lượng',
+    excerpt:'Tổ chức hội thi trắc nghiệm và hùng biện nhằm nâng cao kiến thức nghiệp vụ, pháp luật và lòng tự hào truyền thống cho học viên.', date:'12/2026' },
+  { tag:'Giao lưu văn nghệ', color:'linear-gradient(135deg,#1e40af,#60a5fa)', icon:'🎤',
+    title:'Đêm giao lưu văn nghệ chào mừng kỷ niệm truyền thống',
+    excerpt:'Các chi đoàn dàn dựng tiết mục ca múa nhạc ca ngợi Đảng, Bác Hồ, quê hương đất nước và tình đồng đội gắn bó.', date:'12/2026' },
+];
+
+const PARTY_CONTENT = {
+  news: [
+    { title:'Tổng kết công tác xây dựng Đảng năm 2026', desc:'Đảng bộ Trung tâm tổ chức hội nghị đánh giá kết quả thực hiện nhiệm vụ chính trị và công tác phát triển Đảng viên mới trong năm 2026.', meta:'Cập nhật: 15/12/2026' },
+    { title:'Biểu dương chi bộ hoàn thành xuất sắc nhiệm vụ', desc:'Ghi nhận các chi bộ duy trì nghiêm nền nếp sinh hoạt, lãnh đạo đơn vị hoàn thành tốt chỉ tiêu huấn luyện và rèn luyện kỷ luật.', meta:'Cập nhật: 10/12/2026' },
+  ],
+  study: [
+    { title:'Chuyên đề: Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội', desc:'Tổ chức sinh hoạt học tập chính trị & tư tưởng theo đúng kế hoạch, nâng cao bản lĩnh chính trị cho cán bộ, đảng viên và học viên.', meta:'Hình thức: Sinh hoạt tập trung' },
+    { title:'Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh', desc:'Mỗi đảng viên, học viên đăng ký nội dung tu dưỡng, rèn luyện thiết thực gắn với nhiệm vụ học tập và công tác hằng ngày.', meta:'Chuyên đề năm 2026' },
+  ],
+  resolution: [
+    { title:'Nghị quyết lãnh đạo nhiệm vụ huấn luyện và sẵn sàng chiến đấu', desc:'Tập trung nâng cao chất lượng huấn luyện thực hành, siết chặt kỷ luật, kỷ cương và đảm bảo an toàn tuyệt đối trong mọi hoạt động.', meta:'Nghị quyết Quý IV/2026' },
+    { title:'Nghị quyết về công tác giáo dục chính trị tư tưởng cho học viên', desc:'Tăng cường nắm bắt tư tưởng, kịp thời định hướng dư luận và phát huy vai trò nêu gương của đội ngũ cán bộ các cấp.', meta:'Nghị quyết chuyên đề' },
+  ],
+  direction: [
+    { title:'Phương hướng nhiệm vụ trọng tâm quý I/2027', desc:'Đổi mới phương pháp huấn luyện, đẩy mạnh phong trào thi đua quyết thắng, xây dựng đơn vị vững mạnh toàn diện "Mẫu mực, tiêu biểu".', meta:'Kế hoạch: Năm 2027' },
+    { title:'Mục tiêu xây dựng chi bộ trong sạch, vững mạnh', desc:'Nâng cao chất lượng sinh hoạt chi bộ định kỳ, chú trọng công tác bồi dưỡng nguồn cảm tình Đảng trong đoàn viên ưu tú.', meta:'Định hướng dài hạn' },
+  ]
+};
+
+/* =========================================================
+3. STATE & LƯU TRỮ
+   ========================================================= */
+function loadStore(key, seed){
+  try{ const raw = localStorage.getItem(key); if(raw) return JSON.parse(raw); }catch(e){}
+  return seed.slice();
+}
+function saveStore(key, data){
+  try{ localStorage.setItem(key, JSON.stringify(data)); }catch(e){}
+}
+
+const NOW = new Date();
+const CURRENT_MONTH = `${NOW.getFullYear()}-${String(NOW.getMonth()+1).padStart(2,'0')}`;
+function getCurrentWeekOfMonth(){
+  const d = NOW.getDate();
+  if(d <= 7) return 1;
+  if(d <= 14) return 2;
+  if(d <= 21) return 3;
+  return 4;
+}
+
+const state = {
+  currentPage: 'home',
+  records:  loadStore('tttg_records_v2',  SEED_RECORDS),
+  theLuc:   loadStore('tttg_theluc_v2',   SEED_THELUC),
+  gacDem:   loadStore('tttg_gacdem_v2',   SEED_GACDEM),
+  phanLoai: loadStore('tttg_phanloai_v1', SEED_PHANLOAI),
+  filters:    { from:'', to:'', unit:'', type:'', status:'', search:'' },
+  tlFilters:  { unit:'', health:'', search:'' },
+  gacFilters: { from:'', to:'', unit:'', search:'' },
+  plFilters:  { month: CURRENT_MONTH, unit:'', grade:'', search:'' },
+  editingId: null,
+};
+
+/* =========================================================
+4. HIỆU ỨNG NỀN THEO TRANG
+   ========================================================= */
+function applyPageTheme(page){
+  document.body.classList.remove('theme-dang','theme-doan','theme-gacdem','theme-tanggia');
+  const layer = document.getElementById('bgLayer');
+  layer.innerHTML = '';
+
+  if(page === 'ct_dang'){
+    document.body.classList.add('theme-dang');
+  } else if(page === 'ct_doan'){
+    document.body.classList.add('theme-doan');
+  } else if(page === 'gacDem'){
+    document.body.classList.add('theme-gacdem');
+    const moon = document.createElement('div');
+    moon.className = 'moon';
+    layer.appendChild(moon);
+    for(let i = 0; i < 42; i++){
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.8 + 1.2;
+      s.style.width = size + 'px'; s.style.height = size + 'px';
+      s.style.top = (Math.random() * 88) + '%'; s.style.left = (Math.random() * 98) + '%';
+      s.style.animationDelay = (Math.random() * 3) + 's';
+      s.style.animationDuration = (Math.random() * 2 + 1.8) + 's';
+      layer.appendChild(s);
+    }
+  } else if(page === 'tangGia'){
+    document.body.classList.add('theme-tanggia');
+    const svgBranch = `
+      <svg viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M120 320 C115 240, 100 175, 145 95 C160 68, 175 40, 185 15" stroke="#166534" stroke-width="8" stroke-linecap="round"/>
+        <path d="M118 235 C85 205, 55 190, 28 165" stroke="#166534" stroke-width="5" stroke-linecap="round"/>
+        <path d="M128 160 C165 135, 198 128, 228 105" stroke="#166534" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="32" cy="155" rx="22" ry="11" transform="rotate(-35 32 155)" fill="#22c55e"/>
+        <ellipse cx="62" cy="180" rx="20" ry="10" transform="rotate(-20 62 180)" fill="#16a34a"/>
+        <ellipse cx="222" cy="96" rx="24" ry="11" transform="rotate(-25 222 96)" fill="#22c55e"/>
+        <ellipse cx="182" cy="118" rx="20" ry="10" transform="rotate(15 182 118)" fill="#16a34a"/>
+        <ellipse cx="185" cy="18" rx="18" ry="9" transform="rotate(-65 185 18)" fill="#4ade80"/>
+        <ellipse cx="152" cy="68" rx="22" ry="11" transform="rotate(-50 152 68)" fill="#15803d"/>
+        <ellipse cx="105" cy="115" rx="21" ry="10" transform="rotate(30 105 115)" fill="#22c55e"/>
+      </svg>`;
+    const left = document.createElement('div'); left.className = 'branch-svg branch-left'; left.innerHTML = svgBranch;
+    const right = document.createElement('div'); right.className = 'branch-svg branch-right'; right.innerHTML = svgBranch;
+    layer.appendChild(left); layer.appendChild(right);
+  }
+}
+
+/* =========================================================
+5. TIỆN ÍCH CHUNG
+   ========================================================= */
+function $(sel){ return document.querySelector(sel); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(d){
+  if(!d) return '';
+  const p = d.split('-');
+  return p.length===3 ? `${p[2]}/${p[1]}/${p[0]}` : d;
+}
+function fmtMonth(m){
+  if(!m) return '';
+  const p = m.split('-');
+  return p.length===2 ? `Tháng ${p[1]}/${p[0]}` : m;
+}
+function getUnitsByDepth(targetDepth){
+  const list = [];
+  UNIT_TREE.forEach(td=>{
+    if(targetDepth === 1) list.push(td.name);
+    td.children.forEach(dd=>{
+      if(targetDepth === 2) list.push(`${td.name} › ${dd.name}`);
+      dd.children.forEach(tdoi=>{
+        if(targetDepth === 3) list.push(`${td.name} › ${dd.name} › ${tdoi.name}`);
+        tdoi.children.forEach(tdoi2=>{
+          if(targetDepth === 4) list.push(`${td.name} › ${dd.name} › ${tdoi.name} › ${tdoi2.name}`);
+        });
+      });
+    });
+  });
+  return list;
+}
+function isPlatoonOnGuard(platoonFullPath){ return state.gacDem.some(g => g.unit === platoonFullPath); }
+function toast(msg, isErr=false){
+  const t = $('#toast'); t.textContent = msg; t.classList.toggle('error', isErr); t.classList.add('show');
+  clearTimeout(t._timer); t._timer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function downloadCSV(csvContent, filename){
+  const blob = new Blob(['\ufeff' + csvContent], { type:'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url); toast('Đã xuất CSV');
+}
+
+/* =========================================================
+6. DROPDOWN & CÂY ĐƠN VỊ
+   ========================================================= */
+function toggleDropdown(id, ev){
+  ev && ev.stopPropagation();
+  const dd = document.getElementById(id);
+  const wasOpen = dd.classList.contains('open');
+  document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open'));
+  if(!wasOpen) dd.classList.add('open');
+}
+window.toggleDropdown = toggleDropdown;
+document.addEventListener('click', ()=>{ document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open')); });
+
+function populateUnitTreePanel(panelId, dropdownId, maxDepth, currentVal, onSelect, showGuardStatus=false){
+  const panel = document.getElementById(panelId);
+  if(!panel) return;
+  panel.innerHTML = '';
+  panel.addEventListener('click', e=>e.stopPropagation());
+
+  const allBtn = document.createElement('div');
+  allBtn.className = 'tree-item leaf' + (!currentVal ? ' selected' : '');
+  allBtn.innerHTML = `<span class="tog"></span><span class="ico">🌐</span><div class="nm-wrap"><span class="nm">Tất cả đơn vị</span></div>`;
+  allBtn.addEventListener('click', e=>{ e.stopPropagation(); document.getElementById(dropdownId).classList.remove('open'); onSelect(''); });
+  panel.appendChild(allBtn);
+
+  function makeNode(node, parentPath, depth){
+    const hasChildren = node.children && node.children.length > 0 && depth < maxDepth;
+    const fullPath = [...parentPath, node.name].join(' › ');
+    const wrap = document.createElement('div'); wrap.className = 'tree-node';
+    const item = document.createElement('div'); item.className = 'tree-item' + (hasChildren ? '' : ' leaf');
+    if(!hasChildren && currentVal === fullPath) item.classList.add('selected');
+
+    let statusHtml = '';
+    if(showGuardStatus && depth === 3){
+      const active = isPlatoonOnGuard(fullPath);
+      statusHtml = `<span class="sub-status ${active?'on':'off'}">${active?'🟢 Đang gác':'⚪ Không gác'}</span>`;
+    }
+    item.innerHTML = `<span class="tog">${hasChildren?'▶':''}</span><span class="ico">${node.icon||'📁'}</span><div class="nm-wrap"><span class="nm">${esc(node.name)}</span>${statusHtml}</div>`;
+    wrap.appendChild(item);
+
+    if(hasChildren){
+      const childrenWrap = document.createElement('div'); childrenWrap.className = 'tree-children';
+      node.children.forEach(ch => childrenWrap.appendChild(makeNode(ch, [...parentPath, node.name], depth + 1)));
+      wrap.appendChild(childrenWrap);
+      item.addEventListener('click', e=>{ e.stopPropagation(); wrap.classList.toggle('expanded'); item.classList.toggle('expanded'); });
+    } else {
+      item.addEventListener('click', e=>{ e.stopPropagation(); document.getElementById(dropdownId).classList.remove('open'); onSelect(fullPath); });
+    }
+    return wrap;
+  }
+  UNIT_TREE.forEach(td => panel.appendChild(makeNode(td, [], 1)));
+}
+
+/* =========================================================
+7. RENDER CÂY TIỆN ÍCH
+   ========================================================= */
+function renderUtilTree(){
+  const panel = $('#utilPanel'); panel.innerHTML = '';
+  panel.addEventListener('click', e=>e.stopPropagation());
+  UTIL_TREE.forEach(u => {
+    const wrap = document.createElement('div');
+    const item = document.createElement('div');
+    item.className = 'util-item' + (!u.children && state.currentPage === u.id ? ' active' : '');
+    item.innerHTML = `<span class="ico">${u.icon||'•'}</span><span class="nm">${esc(u.name)}</span>${u.children?'<span class="arrow">▶</span>':''}`;
+    wrap.appendChild(item);
+    if(u.children){
+      const subWrap = document.createElement('div'); subWrap.className = 'util-children';
+      if(u.children.some(c => c.id === state.currentPage)){ item.classList.add('expanded'); subWrap.classList.add('open'); }
+      u.children.forEach(s=>{
+        const sub = document.createElement('div'); sub.className = 'util-sub' + (state.currentPage === s.id ? ' active' : '');
+        const icoHtml = s.iconImg ? `<img src="${s.iconImg}" alt="" class="inline-logo">` : `<span>${s.icon||'•'}</span>`;
+        sub.innerHTML = `${icoHtml}<span>${esc(s.name)}</span>`;
+        sub.addEventListener('click', e=>{ e.stopPropagation(); state.currentPage = s.id; document.getElementById('utilDropdown').classList.remove('open'); renderCurrentPage(); renderUtilTree(); });
+        subWrap.appendChild(sub);
+      });
+      wrap.appendChild(subWrap);
+      item.addEventListener('click', e=>{ e.stopPropagation(); item.classList.toggle('expanded'); subWrap.classList.toggle('open'); });
+    } else {
+      item.addEventListener('click', e=>{ e.stopPropagation(); state.currentPage = u.id; document.getElementById('utilDropdown').classList.remove('open'); renderCurrentPage(); renderUtilTree(); });
+    }
+    panel.appendChild(wrap);
+  });
+}
+
+function goHome(){ state.currentPage = 'home'; renderCurrentPage(); renderUtilTree(); }
+window.goHome = goHome;
+
+/* =========================================================
+8. RENDER TRANG HIỆN TẠI
+   ========================================================= */
+function renderCurrentPage(){
+  applyPageTheme(state.currentPage);
+  const bc = $('#breadcrumb');
+  const pageNames = {
+    home:'Trang chủ',
+    theLuc:'Thể lực, sức khỏe',
+    phanLoai:'Đánh giá phân loại học viên',
+    tangGia:'Tăng gia',
+    gacDem:'Gác đêm',
+    ct_doan:'Chính trị › Đoàn Thanh niên',
+    ct_dang:'Chính trị › Đảng',
+  };
+  bc.innerHTML = `<span>🏠</span><span>Trang chủ</span>` + (state.currentPage !== 'home' ? `<span class="sep">›</span><b>${esc(pageNames[state.currentPage]||state.currentPage)}</b>` : '');
+  switch(state.currentPage){
+    case 'home':     renderHome(); break;
+    case 'theLuc':   renderTheLuc(); break;
+    case 'phanLoai': renderPhanLoai(); break;
+    case 'tangGia':  renderTangGia(); break;
+    case 'gacDem':   renderGacDem(); break;
+    case 'ct_doan':  renderDoanThanhNien(); break;
+    case 'ct_dang':  renderDang(); break;
+    default:         renderHome();
+  }
+}
+
+/* =========================================================
+9. TRANG CHỦ (3 TIN TỨC MỚI + 3 ẢNH TỰ THÊM)
+   ========================================================= */
+const NEWS = [
+  {
+    tag:'Khai giảng',
+    img:'news-1.jpg',
+    color:'linear-gradient(135deg,#166534,#15803d)',
+    icon:'🎖️',
+    title:'Khai giảng huấn luyện văn bằng 2 chính quy tuyển mới các trường CAND năm học 2026-2027',
+    excerpt:'Trung tâm đã tổ chức thành công lễ khai giảng chào đón văn bằng 2 tuyển mới các trường học viện CAND tham gia huấn luyện đầu khoá đảm bảo chất lượng, mục đích với bầu không khí sẵn sàng huấn luyện của các học viên',
+    date:'27/11/2026'
+  },
+  {
+    tag:'Hội thi',
+    img:'news-2.jpg',
+    color:'linear-gradient(135deg,#b45309,#d97706)',
+    icon:'🚭',
+    title:'Tổ chức cuộc thi phòng, chống tác hại thuốc lá năm 2026 do Bộ Y tế chỉ đạo',
+    excerpt:'Cuộc thi được tổ chức thành công với sự tham gia của 8 đội thi từ các đơn vị cùng nhiều thông tin, câu hỏi ý nghĩa về sức khoẻ',
+    date:'10/12/2026'
+  },
+  {
+    tag:'Hoạt động',
+    img:'news-3.jpg',
+    color:'linear-gradient(135deg,#991b1b,#dc2626)',
+    icon:'🎂',
+    title:'Tổ chức sinh nhật đồng đội tháng 12',
+    excerpt:'Hoạt động thường niên của đơn vị được tổ chức trong tháng 12 trong không khí ấm cúng, vui tươi, giúp các học viên vững tâm huấn luyện và hoàn thành xuất sắc mọi nhiệm vụ được giao.',
+    date:'12/12/2026'
+  },
+];
+
+function renderHome(){
+  $('#mainContent').innerHTML = `
+    <div class="hero">
+      <h1>Chào mừng đến với Hệ thống Quản lý học viên</h1>
+      <p>Trung tâm Huấn luyện, Bồi dưỡng Nghiệp vụ và Giáo dục Nghề nghiệp số 2 — nơi đào tạo, bồi dưỡng cán bộ, chiến sĩ Cảnh sát Cơ động. Hệ thống giúp theo dõi các mặt công tác thể lực, phân loại học viên, tăng gia, gác đêm và hoạt động chính trị một cách khoa học, hiệu quả.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">2</div><div class="k">Tiểu đoàn</div></div>
+        <div class="stat"><div class="v">7</div><div class="k">Đại đội</div></div>
+        <div class="stat"><div class="v">21</div><div class="k">Trung đội</div></div>
+        <div class="stat"><div class="v">${state.theLuc.length}</div><div class="k">Học viên theo dõi</div></div>
+        <div class="stat"><div class="v">${state.gacDem.length}</div><div class="k">Ca gác đêm</div></div>
+      </div>
+    </div>
+    <div class="section-title">Tin tức &amp; Hoạt động</div>
+    <div class="news-grid">${NEWS.map((n,idx)=>`
+      <div class="news-card" onclick="openNewsModal(${idx})">
+        <div class="news-thumb" style="background:${n.color}">
+          <span class="tag">${esc(n.tag)}</span>
+          <span class="fallback-ico">${n.icon}</span>
+          <img src="${n.img}" alt="${esc(n.title)}" onerror="this.style.display='none'">
+        </div>
+        <div class="news-body">
+          <h3>${esc(n.title)}</h3>
+          <p>${esc(n.excerpt)}</p>
+          <div class="news-meta"><span>📅 ${n.date}</span><span>Xem chi tiết →</span></div>
+        </div>
+      </div>`).join('')}</div>`;
+}
+
+function openNewsModal(idx){
+  const n = NEWS[idx];
+  if(!n) return;
+  $('#modalBox').innerHTML = `
+    <div class="modal-head">
+      <h3>📰 Chi tiết tin tức</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="news-thumb" style="background:${n.color};border-radius:12px;margin-bottom:14px;height:220px">
+        <span class="tag">${esc(n.tag)}</span>
+        <span class="fallback-ico">${n.icon}</span>
+        <img src="${n.img}" alt="${esc(n.title)}" onerror="this.style.display='none'">
+      </div>
+      <h3 style="color:var(--green-900);font-size:18px;margin-bottom:8px;line-height:1.4">${esc(n.title)}</h3>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">📅 Ngày đăng: <b>${n.date}</b></div>
+      <p style="font-size:14.5px;line-height:1.65;color:#374151">${esc(n.excerpt)}</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" onclick="closeModal()">Đóng</button>
+    </div>
+  `;
+  $('#modalBackdrop').classList.add('open');
+}
+window.openNewsModal = openNewsModal;
+
+/* =========================================================
+10. ĐÁNH GIÁ PHÂN LOẠI HỌC VIÊN
+   ========================================================= */
+function isWeekOngoingOrFuture(monthStr, weekNum){
+  if(monthStr > CURRENT_MONTH) return true;
+  if(monthStr === CURRENT_MONTH && weekNum >= getCurrentWeekOfMonth()) return true;
+  return false;
+}
+function isMonthOngoingOrFuture(monthStr){ return monthStr >= CURRENT_MONTH; }
+function getEffectiveWeekGrade(monthStr, weekNum, rawVal){
+  if(isWeekOngoingOrFuture(monthStr, weekNum)) return 0;
+  return Number(rawVal) || 0;
+}
+function getMonthGrade(rec){
+  if(isMonthOngoingOrFuture(rec.month)) return 0;
+  const vals = [1,2,3,4].map(w => Number(rec['w'+w]) || 0).filter(v => v >= 1 && v <= 4);
+  if(vals.length < 4) return 0;
+  return Math.round(vals.reduce((a,b)=>a+b,0) / vals.length);
+}
+function renderGradeBadge(val){
+  const v = Number(val) || 0;
+  if(v === 1) return `<span class="badge badge-l1">Loại 1</span>`;
+  if(v === 2) return `<span class="badge badge-l2">Loại 2</span>`;
+  if(v === 3) return `<span class="badge badge-l3">Loại 3</span>`;
+  if(v === 4) return `<span class="badge badge-l4">Loại 4</span>`;
+  return `<span class="badge badge-none">Chưa phân loại</span>`;
+}
+function getFilteredPhanLoai(){
+  const f = state.plFilters;
+  return state.phanLoai.filter(r=>{
+    if(f.month && r.month !== f.month) return false;
+    if(f.unit && !r.unit.includes(f.unit)) return false;
+    if(f.search && !`${r.name} ${r.unit} ${r.note}`.toLowerCase().includes(f.search.toLowerCase())) return false;
+    if(f.grade !== '' && String(getMonthGrade(r)) !== f.grade) return false;
+    return true;
+  }).sort((a,b)=>{
+    const ga = getMonthGrade(a) || 99, gb = getMonthGrade(b) || 99;
+    return ga !== gb ? ga - gb : a.name.localeCompare(b.name,'vi');
+  });
+}
+
+function renderPhanLoai(){
+  const f = state.plFilters;
+  const filtered = getFilteredPhanLoai();
+  const unitLabel = f.unit ? f.unit.split(' › ').pop() : 'Chọn đơn vị';
+  const countBy = (g) => filtered.filter(r => getMonthGrade(r) === g).length;
+  let monthStatusMsg = '';
+  if(f.month > CURRENT_MONTH) monthStatusMsg = `🗓️ <b>${fmtMonth(f.month)}</b> chưa diễn ra — tất cả các tuần và xếp loại tháng đều hiển thị <b>Chưa phân loại</b>.`;
+  else if(f.month === CURRENT_MONTH) monthStatusMsg = `⏳ <b>${fmtMonth(f.month)}</b> đang diễn ra (hiện tại là <b>Tuần ${getCurrentWeekOfMonth()}</b>) — Tuần ${getCurrentWeekOfMonth()} trở đi và <b>Phân loại tháng</b> hiển thị <b>Chưa phân loại</b>.`;
+  else monthStatusMsg = `✅ <b>${fmtMonth(f.month)}</b> đã kết thúc — hiển thị đầy đủ phân loại Tuần 1–4 và <b>Phân loại tháng</b> (Loại 1 là tốt nhất → Loại 4 là kém nhất).`;
+
+  $('#mainContent').innerHTML = `
+    <div class="page-card">
+      <div class="page-head">
+        <h2>📊 Đánh giá phân loại học viên</h2>
+        <div class="page-actions">
+          <div class="dropdown" id="plUnitDropdown">
+            <button class="dropdown-trigger light" onclick="toggleDropdown('plUnitDropdown',event)"><span>🏛️</span><span class="label" title="${esc(f.unit)}">${esc(unitLabel)}</span><span class="caret">▼</span></button>
+            <div class="dropdown-panel" id="plUnitPanel"></div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="exportPhanLoaiCSV()">⬇️ Xuất CSV</button>
+          <button class="btn btn-gold" onclick="openPhanLoaiModal()">➕ Thêm / Đánh giá</button>
+        </div>
+      </div>
+      <div class="month-note">${monthStatusMsg}</div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="k">Loại 1 (Tốt nhất)</div><div class="v" style="color:#14532d">${countBy(1)}</div></div>
+        <div class="stat-card"><div class="k">Loại 2</div><div class="v" style="color:#1d4ed8">${countBy(2)}</div></div>
+        <div class="stat-card"><div class="k">Loại 3</div><div class="v" style="color:#a16207">${countBy(3)}</div></div>
+        <div class="stat-card"><div class="k">Loại 4 (Kém nhất)</div><div class="v" style="color:#b91c1c">${countBy(4)}</div></div>
+        <div class="stat-card"><div class="k">Chưa phân loại</div><div class="v" style="color:#6b7280">${countBy(0)}</div></div>
+      </div>
+      <div class="filters">
+        <div class="filter-field"><label>Chọn tháng</label><input type="month" value="${f.month}" onchange="state.plFilters.month=this.value;renderPhanLoai()"></div>
+        <div class="filter-field"><label>Phân loại tháng</label><select onchange="state.plFilters.grade=this.value;renderPhanLoai()"><option value="">— Tất cả —</option><option value="1" ${f.grade==='1'?'selected':''}>Loại 1 (Tốt nhất)</option><option value="2" ${f.grade==='2'?'selected':''}>Loại 2</option><option value="3" ${f.grade==='3'?'selected':''}>Loại 3</option><option value="4" ${f.grade==='4'?'selected':''}>Loại 4 (Kém nhất)</option><option value="0" ${f.grade==='0'?'selected':''}>Chưa phân loại</option></select></div>
+        <div class="filter-field search"><label>Tìm kiếm</label><input type="text" id="plSearch" placeholder="Tên học viên, đơn vị, ghi chú..." value="${esc(f.search)}" oninput="state.plFilters.search=this.value;renderPhanLoai();const e=document.getElementById('plSearch');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}"></div>
+        <div class="filter-field" style="justify-content:flex-end;min-width:auto;flex:0 0 auto"><label>&nbsp;</label><button class="btn btn-ghost btn-sm" onclick="state.plFilters={month:CURRENT_MONTH,unit:'',grade:'',search:''};renderPhanLoai();toast('Đã đặt lại bộ lọc')">✕ Xoá lọc</button></div>
+      </div>
+      ${filtered.length===0?`<div class="empty"><div class="ico">📋</div><p>Chưa có dữ liệu phân loại cho <b>${fmtMonth(f.month)}</b>.</p></div>`:`<div class="table-wrap"><table><thead><tr><th>STT</th><th>Họ và tên học viên</th><th>Đơn vị</th><th>Tuần 1</th><th>Tuần 2</th><th>Tuần 3</th><th>Tuần 4</th><th>Phân loại tháng</th><th>Ghi chú</th><th>Thao tác</th></tr></thead><tbody>${filtered.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td style="font-size:12.5px">${esc(r.unit)}</td><td>${renderGradeBadge(getEffectiveWeekGrade(r.month,1,r.w1))}</td><td>${renderGradeBadge(getEffectiveWeekGrade(r.month,2,r.w2))}</td><td>${renderGradeBadge(getEffectiveWeekGrade(r.month,3,r.w3))}</td><td>${renderGradeBadge(getEffectiveWeekGrade(r.month,4,r.w4))}</td><td>${renderGradeBadge(getMonthGrade(r))}</td><td style="font-size:12.5px;color:#6b7280">${esc(r.note)||'—'}</td><td><button class="btn btn-ghost btn-sm" onclick="openPhanLoaiModal(${r.id})">✏️</button><button class="btn btn-ghost btn-sm" onclick="deletePhanLoai(${r.id})">🗑️</button></td></tr>`).join('')}</tbody></table></div>`}
+    </div>`;
+  populateUnitTreePanel('plUnitPanel','plUnitDropdown',4,f.unit,(val)=>{state.plFilters.unit=val;renderPhanLoai();},false);
+}
+function openPhanLoaiModal(id){
+  state.editingId=id||null; const rec=id?state.phanLoai.find(r=>r.id===id):null; const monthVal=rec?rec.month:state.plFilters.month; const leafUnits=getUnitsByDepth(4);
+  const defUnit=state.plFilters.unit&&leafUnits.includes(state.plFilters.unit)?state.plFilters.unit:leafUnits[0];
+  const gradeOpts=(val,disabled)=>`<option value="0" ${(!val||disabled)?'selected':''}>Chưa phân loại</option>${disabled?'':[1,2,3,4].map(n=>`<option value="${n}" ${Number(val)===n?'selected':''}>Loại ${n} ${n===1?'(Tốt nhất)':n===4?'(Kém nhất)':''}</option>`).join('')}`;
+  $('#modalBox').innerHTML=`<div class="modal-head"><h3>${rec?'✏️ Cập nhật phân loại học viên':'➕ Thêm đánh giá phân loại'}</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body"><div class="form-grid"><div class="form-field"><label>Tháng <span class="req">*</span></label><input type="month" id="plMonth" value="${monthVal}"></div><div class="form-field"><label>Họ và tên <span class="req">*</span></label><input type="text" id="plName" value="${rec?esc(rec.name):''}"></div><div class="form-field full"><label>Đơn vị <span class="req">*</span></label><select id="plUnit">${leafUnits.map(u=>`<option value="${esc(u)}" ${((rec&&rec.unit===u)||(!rec&&u===defUnit))?'selected':''}>${esc(u)}</option>`).join('')}</select></div><div class="form-field"><label>Tuần 1</label><select id="plW1">${gradeOpts(rec?rec.w1:0,isWeekOngoingOrFuture(monthVal,1))}</select></div><div class="form-field"><label>Tuần 2</label><select id="plW2">${gradeOpts(rec?rec.w2:0,isWeekOngoingOrFuture(monthVal,2))}</select></div><div class="form-field"><label>Tuần 3</label><select id="plW3">${gradeOpts(rec?rec.w3:0,isWeekOngoingOrFuture(monthVal,3))}</select></div><div class="form-field"><label>Tuần 4</label><select id="plW4">${gradeOpts(rec?rec.w4:0,isWeekOngoingOrFuture(monthVal,4))}</select></div><div class="form-field full"><label>Ghi chú</label><textarea id="plNote">${rec?esc(rec.note):''}</textarea></div></div></div><div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Huỷ</button><button class="btn btn-primary" onclick="savePhanLoai()">💾 Lưu</button></div>`;
+  $('#modalBackdrop').classList.add('open');
+}
+window.openPhanLoaiModal=openPhanLoaiModal;
+function savePhanLoai(){ const month=$('#plMonth').value,name=$('#plName').value.trim(); if(!month||!name){toast('Vui lòng chọn tháng và nhập tên',true);return;} const obj={month,name,unit:$('#plUnit').value,w1:Number($('#plW1').value)||0,w2:Number($('#plW2').value)||0,w3:Number($('#plW3').value)||0,w4:Number($('#plW4').value)||0,note:$('#plNote').value.trim()}; if(state.editingId) Object.assign(state.phanLoai.find(r=>r.id===state.editingId),obj); else state.phanLoai.push({id:state.phanLoai.length?Math.max(...state.phanLoai.map(r=>r.id))+1:1,...obj}); state.plFilters.month=month; saveStore('tttg_phanloai_v1',state.phanLoai); closeModal(); renderPhanLoai(); toast('Đã lưu'); }
+window.savePhanLoai=savePhanLoai;
+function deletePhanLoai(id){ if(!confirm('Xoá bản ghi này?')) return; state.phanLoai=state.phanLoai.filter(r=>r.id!==id); saveStore('tttg_phanloai_v1',state.phanLoai); renderPhanLoai(); toast('Đã xoá'); }
+window.deletePhanLoai=deletePhanLoai;
+function exportPhanLoaiCSV(){ const rows=getFilteredPhanLoai(); if(!rows.length){toast('Không có dữ liệu',true);return;} const lbl=v=>v?`Loại ${v}`:'Chưa phân loại'; const c=v=>`"${String(v??'').replace(/"/g,'""')}"`; downloadCSV([['STT','Tháng','Họ tên','Đơn vị','Tuần 1','Tuần 2','Tuần 3','Tuần 4','Phân loại tháng','Ghi chú'].map(c).join(',')].concat(rows.map((r,i)=>[i+1,r.month,r.name,r.unit,lbl(getEffectiveWeekGrade(r.month,1,r.w1)),lbl(getEffectiveWeekGrade(r.month,2,r.w2)),lbl(getEffectiveWeekGrade(r.month,3,r.w3)),lbl(getEffectiveWeekGrade(r.month,4,r.w4)),lbl(getMonthGrade(r)),r.note].map(c).join(','))).join('\n'),`phan-loai-${state.plFilters.month}.csv`); }
+window.exportPhanLoaiCSV=exportPhanLoaiCSV;
+
+/* =========================================================
+11. THỂ LỰC, SỨC KHỎE
+   ========================================================= */
+function getFilteredTheLuc(){ const f=state.tlFilters; return state.theLuc.filter(r=>{ if(f.unit&&!r.unit.includes(f.unit)) return false; if(f.health&&r.health!==f.health) return false; if(f.search&&!`${r.name} ${r.unit} ${r.note}`.toLowerCase().includes(f.search.toLowerCase())) return false; return true; }); }
+function renderTheLuc(){
+  const filtered=getFilteredTheLuc(); const unitLabel=state.tlFilters.unit?state.tlFilters.unit.split(' › ').pop():'Chọn đơn vị';
+  $('#mainContent').innerHTML=`<div class="page-card"><div class="page-head"><h2>💪 Thể lực, sức khỏe</h2><div class="page-actions"><div class="dropdown" id="tlUnitDropdown"><button class="dropdown-trigger light" onclick="toggleDropdown('tlUnitDropdown',event)"><span>🏛️</span><span class="label" title="${esc(state.tlFilters.unit)}">${esc(unitLabel)}</span><span class="caret">▼</span></button><div class="dropdown-panel" id="tlUnitPanel"></div></div><button class="btn btn-outline btn-sm" onclick="exportTheLucCSV()">⬇️ Xuất CSV</button><button class="btn btn-gold" onclick="openTheLucModal()">➕ Thêm học viên</button></div></div><div class="stat-grid"><div class="stat-card"><div class="k">Tổng học viên</div><div class="v">${filtered.length}</div></div><div class="stat-card"><div class="k">Sức khỏe Tốt</div><div class="v">${filtered.filter(r=>r.health==='Tốt').length}</div></div><div class="stat-card"><div class="k">Trung bình</div><div class="v">${filtered.filter(r=>r.health==='Trung bình').length}</div></div><div class="stat-card"><div class="k">Yếu / Theo dõi</div><div class="v">${filtered.filter(r=>r.health==='Yếu').length}</div></div></div><div class="filters"><div class="filter-field"><label>Sức khỏe</label><select onchange="state.tlFilters.health=this.value;renderTheLuc()"><option value="">— Tất cả —</option>${['Tốt','Trung bình','Yếu'].map(h=>`<option value="${h}" ${state.tlFilters.health===h?'selected':''}>${h}</option>`).join('')}</select></div><div class="filter-field search"><label>Tìm kiếm</label><input type="text" id="tlSearch" placeholder="Tên học viên, ghi chú..." value="${esc(state.tlFilters.search)}" oninput="state.tlFilters.search=this.value;renderTheLuc();const e=document.getElementById('tlSearch');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}"></div><div class="filter-field" style="justify-content:flex-end;min-width:auto;flex:0 0 auto"><label>&nbsp;</label><button class="btn btn-ghost btn-sm" onclick="state.tlFilters={unit:'',health:'',search:''};renderTheLuc();toast('Đã xoá lọc')">✕ Xoá lọc</button></div></div>${filtered.length===0?`<div class="empty"><div class="ico">👥</div><p>Không có học viên nào trong tiểu đội đã chọn.</p></div>`:`<div class="table-wrap"><table><thead><tr><th>STT</th><th>Họ và tên</th><th>Đơn vị</th><th>Cao</th><th>Nặng</th><th>100m</th><th>1500m</th><th>Xà đơn</th><th>Sức khỏe</th><th>Ghi chú</th><th>Thao tác</th></tr></thead><tbody>${filtered.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td style="font-size:12.5px">${esc(r.unit)}</td><td>${r.height?r.height+' cm':'—'}</td><td>${r.weight?r.weight+' kg':'—'}</td><td>${r.run100?esc(r.run100)+'s':'—'}</td><td>${r.run1500?esc(r.run1500):'—'}</td><td>${r.pullup!==''?r.pullup+' cái':'—'}</td><td><span class="badge ${r.health==='Tốt'?'badge-good':r.health==='Trung bình'?'badge-mid':'badge-poor'}">${esc(r.health)}</span></td><td style="font-size:12.5px;color:#6b7280">${esc(r.note)||'—'}</td><td><button class="btn btn-ghost btn-sm" onclick="openTheLucModal(${r.id})">✏️</button><button class="btn btn-ghost btn-sm" onclick="deleteTheLuc(${r.id})">🗑️</button></td></tr>`).join('')}</tbody></table></div>`}</div>`;
+  populateUnitTreePanel('tlUnitPanel','tlUnitDropdown',4,state.tlFilters.unit,(val)=>{state.tlFilters.unit=val;renderTheLuc();},false);
+}
+function openTheLucModal(id){
+  state.editingId=id||null; const rec=id?state.theLuc.find(r=>r.id===id):null; const leafUnits=getUnitsByDepth(4);
+  const defUnit=state.tlFilters.unit&&leafUnits.includes(state.tlFilters.unit)?state.tlFilters.unit:leafUnits[0];
+  $('#modalBox').innerHTML=`<div class="modal-head"><h3>${rec?'✏️ Sửa học viên':'➕ Thêm học viên'}</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body"><div class="form-grid"><div class="form-field full"><label>Họ và tên <span class="req">*</span></label><input type="text" id="tlName" value="${rec?esc(rec.name):''}"></div><div class="form-field full"><label>Tiểu đội <span class="req">*</span></label><select id="tlUnit">${leafUnits.map(u=>`<option value="${esc(u)}" ${((rec&&rec.unit===u)||(!rec&&u===defUnit))?'selected':''}>${esc(u)}</option>`).join('')}</select></div><div class="form-field"><label>Chiều cao (cm)</label><input type="number" id="tlHeight" value="${rec?rec.height:''}"></div><div class="form-field"><label>Cân nặng (kg)</label><input type="number" id="tlWeight" value="${rec?rec.weight:''}"></div><div class="form-field"><label>Chạy 100m (s)</label><input type="text" id="tlRun100" value="${rec?esc(rec.run100):''}"></div><div class="form-field"><label>Chạy 1500m</label><input type="text" id="tlRun1500" value="${rec?esc(rec.run1500):''}"></div><div class="form-field"><label>Xà đơn (cái)</label><input type="number" id="tlPullup" value="${rec?rec.pullup:''}"></div><div class="form-field"><label>Sức khỏe</label><select id="tlHealth">${['Tốt','Trung bình','Yếu'].map(h=>`<option value="${h}" ${(rec&&rec.health===h)?'selected':''}>${h}</option>`).join('')}</select></div><div class="form-field full"><label>Ghi chú</label><textarea id="tlNote">${rec?esc(rec.note):''}</textarea></div></div></div><div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Huỷ</button><button class="btn btn-primary" onclick="saveTheLuc()">💾 Lưu</button></div>`;
+  $('#modalBackdrop').classList.add('open');
+}
+window.openTheLucModal=openTheLucModal;
+function saveTheLuc(){ const name=$('#tlName').value.trim(); if(!name){toast('Vui lòng nhập họ tên',true);return;} const obj={name,unit:$('#tlUnit').value,height:$('#tlHeight').value.trim(),weight:$('#tlWeight').value.trim(),run100:$('#tlRun100').value.trim(),run1500:$('#tlRun1500').value.trim(),pullup:$('#tlPullup').value.trim(),health:$('#tlHealth').value,note:$('#tlNote').value.trim()}; if(state.editingId) Object.assign(state.theLuc.find(r=>r.id===state.editingId),obj); else state.theLuc.push({id:state.theLuc.length?Math.max(...state.theLuc.map(r=>r.id))+1:1,...obj}); saveStore('tttg_theluc_v2',state.theLuc); closeModal(); renderTheLuc(); toast('Đã lưu'); }
+window.saveTheLuc=saveTheLuc;
+function deleteTheLuc(id){ if(!confirm('Xoá học viên này?')) return; state.theLuc=state.theLuc.filter(r=>r.id!==id); saveStore('tttg_theluc_v2',state.theLuc); renderTheLuc(); toast('Đã xoá'); }
+window.deleteTheLuc=deleteTheLuc;
+function exportTheLucCSV(){ const rows=getFilteredTheLuc(); if(!rows.length){toast('Không có dữ liệu',true);return;} const c=v=>`"${String(v??'').replace(/"/g,'""')}"`; downloadCSV([['STT','Họ tên','Đơn vị','Cao','Nặng','100m','1500m','Xà đơn','Sức khỏe','Ghi chú'].map(c).join(',')].concat(rows.map((r,i)=>[i+1,r.name,r.unit,r.height,r.weight,r.run100,r.run1500,r.pullup,r.health,r.note].map(c).join(','))).join('\n'),'the-luc-suc-khoe.csv'); }
+window.exportTheLucCSV=exportTheLucCSV;
+
+/* =========================================================
+12. TĂNG GIA (Bấm vào Vườn A1 của Đại đội 1 xem 2 ảnh)
+   ========================================================= */
+function openGardenModal(areaName){
+  const imgs = GARDEN_IMAGES[areaName];
+  if(!imgs) return;
+  $('#modalBox').innerHTML = `
+    <div class="modal-head">
+      <h3>🌿 Hình ảnh ${esc(areaName)} — Đại đội 1</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="garden-gallery">
+        ${imgs.map(im=>`
+          <div class="garden-photo">
+            <img src="${im.src}" alt="${esc(im.caption)}" onerror="this.style.opacity='0.35';this.alt='Chưa tìm thấy file ảnh: ${im.src}'">
+            <div class="cap">${esc(im.caption)}</div>
+          </div>
+        `).join('')}
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px">
+        💡 Đặt 2 file ảnh <b>vuon-c1-1.jpg</b> và <b>vuon-c1-2.jpg</b> cùng thư mục với file HTML để hiển thị hình ảnh thực tế.
+      </p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" onclick="closeModal()">Đóng</button>
+    </div>
+  `;
+  $('#modalBackdrop').classList.add('open');
+}
+window.openGardenModal = openGardenModal;
+
+function getFilteredRecords(){ const f=state.filters; return state.records.filter(r=>{ if(f.from&&r.date<f.from) return false; if(f.to&&r.date>f.to) return false; if(f.unit&&!r.unit.includes(f.unit)) return false; if(f.type&&r.type!==f.type) return false; if(f.status&&r.status!==f.status) return false; if(f.search&&!`${r.item} ${r.person} ${r.area} ${r.note} ${r.unit}`.toLowerCase().includes(f.search.toLowerCase())) return false; return true; }); }
+function renderTangGia(){
+  const filtered=getFilteredRecords(); const unitLabel=state.filters.unit?state.filters.unit.split(' › ').pop():'Chọn đại đội';
+  const renderAreaCell = (area) => GARDEN_IMAGES[area]
+    ? `<span class="garden-link" onclick="openGardenModal('${esc(area)}')" title="Bấm để xem 2 ảnh của ${esc(area)}">📷 ${esc(area)}</span>`
+    : esc(area);
+
+  $('#mainContent').innerHTML=`<div class="page-card"><div class="page-head"><h2>🌱 Tăng gia sản xuất</h2><div class="page-actions"><div class="dropdown" id="tgUnitDropdown"><button class="dropdown-trigger light" onclick="toggleDropdown('tgUnitDropdown',event)"><span>🏛️</span><span class="label" title="${esc(state.filters.unit)}">${esc(unitLabel)}</span><span class="caret">▼</span></button><div class="dropdown-panel" id="tgUnitPanel"></div></div><button class="btn btn-outline btn-sm" onclick="exportCSV()">⬇️ Xuất CSV</button><button class="btn btn-gold" onclick="openRecordModal()">➕ Thêm bản ghi</button></div></div><div class="stat-grid"><div class="stat-card"><div class="k">Tổng bản ghi</div><div class="v">${filtered.length}</div></div><div class="stat-card"><div class="k">Tổng sản lượng</div><div class="v">${filtered.reduce((s,r)=>s+Number(r.qty||0),0).toFixed(0)}<span class="u">đv</span></div></div><div class="stat-card"><div class="k">Tình trạng Tốt</div><div class="v">${filtered.filter(r=>r.status==='Tốt').length}</div></div><div class="stat-card"><div class="k">Khu vực</div><div class="v">${new Set(filtered.map(r=>r.area)).size}</div></div></div><div class="filters"><div class="filter-field"><label>Từ ngày</label><input type="date" value="${state.filters.from}" onchange="state.filters.from=this.value;renderTangGia()"></div><div class="filter-field"><label>Đến ngày</label><input type="date" value="${state.filters.to}" onchange="state.filters.to=this.value;renderTangGia()"></div><div class="filter-field"><label>Loại</label><select onchange="state.filters.type=this.value;renderTangGia()"><option value="">— Tất cả —</option>${['Rau xanh','Cây ăn quả','Chăn nuôi','Thủy sản','Khác'].map(t=>`<option value="${t}" ${state.filters.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="filter-field"><label>Tình trạng</label><select onchange="state.filters.status=this.value;renderTangGia()"><option value="">— Tất cả —</option>${['Tốt','Trung bình','Yếu'].map(s=>`<option value="${s}" ${state.filters.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="filter-field search"><label>Tìm kiếm</label><input type="text" id="fSearch" placeholder="Tên cây/con, người phụ trách, khu vực..." value="${esc(state.filters.search)}" oninput="state.filters.search=this.value;renderTangGia();const e=document.getElementById('fSearch');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}"></div><div class="filter-field" style="justify-content:flex-end;min-width:auto;flex:0 0 auto"><label>&nbsp;</label><button class="btn btn-ghost btn-sm" onclick="state.filters={from:'',to:'',unit:'',type:'',status:'',search:''};renderTangGia();toast('Đã xoá lọc')">✕ Xoá lọc</button></div></div>${filtered.length===0?`<div class="empty"><div class="ico">📭</div><p>Không có bản ghi tăng gia phù hợp.</p></div>`:`<div class="table-wrap"><table><thead><tr><th>STT</th><th>Ngày</th><th>Đại đội</th><th>Khu vực</th><th>Loại</th><th>Cây / Con</th><th>Số lượng</th><th>Tình trạng</th><th>Phụ trách</th><th>Ghi chú</th><th>Thao tác</th></tr></thead><tbody>${filtered.map((r,i)=>`<tr><td>${i+1}</td><td>${fmtDate(r.date)}</td><td style="font-size:12.5px">${esc(r.unit)}</td><td>${renderAreaCell(r.area)}</td><td><span class="badge badge-info">${esc(r.type)}</span></td><td><b>${esc(r.item)}</b></td><td>${r.qty} ${esc(r.unitM)}</td><td><span class="badge ${r.status==='Tốt'?'badge-good':r.status==='Trung bình'?'badge-mid':'badge-poor'}">${esc(r.status)}</span></td><td>${esc(r.person)}</td><td style="font-size:12.5px;color:#6b7280">${esc(r.note)||'—'}</td><td><button class="btn btn-ghost btn-sm" onclick="openRecordModal(${r.id})">✏️</button><button class="btn btn-ghost btn-sm" onclick="deleteRecord(${r.id})">🗑️</button></td></tr>`).join('')}</tbody></table></div>`}</div>`;
+  populateUnitTreePanel('tgUnitPanel','tgUnitDropdown',2,state.filters.unit,(val)=>{state.filters.unit=val;renderTangGia();},false);
+}
+function openRecordModal(id){
+  state.editingId=id||null; const rec=id?state.records.find(r=>r.id===id):null; const cu=getUnitsByDepth(2); const du=state.filters.unit&&cu.includes(state.filters.unit)?state.filters.unit:cu[0];
+  $('#modalBox').innerHTML=`<div class="modal-head"><h3>${rec?'✏️ Sửa bản ghi':'➕ Thêm bản ghi tăng gia'}</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body"><div class="form-grid"><div class="form-field"><label>Ngày <span class="req">*</span></label><input type="date" id="mDate" value="${rec?rec.date:new Date().toISOString().slice(0,10)}"></div><div class="form-field"><label>Khu vực <span class="req">*</span></label><input type="text" id="mArea" value="${rec?esc(rec.area):''}"></div><div class="form-field full"><label>Đại đội <span class="req">*</span></label><select id="mUnit">${cu.map(u=>`<option value="${esc(u)}" ${((rec&&rec.unit===u)||(!rec&&u===du))?'selected':''}>${esc(u)}</option>`).join('')}</select></div><div class="form-field"><label>Loại</label><select id="mType">${['Rau xanh','Cây ăn quả','Chăn nuôi','Thủy sản','Khác'].map(t=>`<option value="${t}" ${(rec&&rec.type===t)?'selected':''}>${t}</option>`).join('')}</select></div><div class="form-field"><label>Cây / Con <span class="req">*</span></label><input type="text" id="mItem" value="${rec?esc(rec.item):''}"></div><div class="form-field"><label>Số lượng <span class="req">*</span></label><input type="number" id="mQty" step="0.1" value="${rec?rec.qty:''}"></div><div class="form-field"><label>ĐVT</label><select id="mUnitM">${['kg','con','m2','bó','lít','khác'].map(u=>`<option value="${u}" ${(rec&&rec.unitM===u)?'selected':''}>${u}</option>`).join('')}</select></div><div class="form-field"><label>Tình trạng</label><select id="mStatus">${['Tốt','Trung bình','Yếu'].map(s=>`<option value="${s}" ${(rec&&rec.status===s)?'selected':''}>${s}</option>`).join('')}</select></div><div class="form-field"><label>Phụ trách</label><input type="text" id="mPerson" value="${rec?esc(rec.person):''}"></div><div class="form-field full"><label>Ghi chú</label><textarea id="mNote">${rec?esc(rec.note):''}</textarea></div></div></div><div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Huỷ</button><button class="btn btn-primary" onclick="saveRecord()">💾 Lưu</button></div>`;
+  $('#modalBackdrop').classList.add('open');
+}
+window.openRecordModal=openRecordModal;
+function saveRecord(){ const date=$('#mDate').value,area=$('#mArea').value.trim(),item=$('#mItem').value.trim(),qty=parseFloat($('#mQty').value); if(!date||!area||!item||isNaN(qty)){toast('Nhập đầy đủ trường bắt buộc',true);return;} const obj={date,area,unit:$('#mUnit').value,type:$('#mType').value,item,qty,unitM:$('#mUnitM').value,status:$('#mStatus').value,person:$('#mPerson').value.trim(),note:$('#mNote').value.trim()}; if(state.editingId) Object.assign(state.records.find(r=>r.id===state.editingId),obj); else state.records.push({id:state.records.length?Math.max(...state.records.map(r=>r.id))+1:1,...obj}); saveStore('tttg_records_v2',state.records); closeModal(); renderTangGia(); toast('Đã lưu'); }
+window.saveRecord=saveRecord;
+function deleteRecord(id){ if(!confirm('Xoá bản ghi này?')) return; state.records=state.records.filter(r=>r.id!==id); saveStore('tttg_records_v2',state.records); renderTangGia(); toast('Đã xoá'); }
+window.deleteRecord=deleteRecord;
+function exportCSV(){ const rows=getFilteredRecords(); if(!rows.length){toast('Không có dữ liệu',true);return;} const c=v=>`"${String(v??'').replace(/"/g,'""')}"`; downloadCSV([['STT','Ngày','Đại đội','Khu vực','Loại','Cây/Con','Số lượng','ĐVT','Tình trạng','Phụ trách','Ghi chú'].map(c).join(',')].concat(rows.map((r,i)=>[i+1,fmtDate(r.date),r.unit,r.area,r.type,r.item,r.qty,r.unitM,r.status,r.person,r.note].map(c).join(','))).join('\n'),'tang-gia-san-xuat.csv'); }
+window.exportCSV=exportCSV;
+
+/* =========================================================
+13. GÁC ĐÊM
+   ========================================================= */
+function getFilteredGacDem(){ const f=state.gacFilters; return state.gacDem.filter(r=>{ if(f.from&&r.date<f.from) return false; if(f.to&&r.date>f.to) return false; if(f.unit&&!r.unit.includes(f.unit)) return false; if(f.search&&!`${r.dutyStudent} ${r.guards} ${r.location} ${r.note} ${r.unit}`.toLowerCase().includes(f.search.toLowerCase())) return false; return true; }).sort((a,b)=>(b.date+b.startTime).localeCompare(a.date+a.startTime)); }
+function renderGacDem(){
+  const filtered=getFilteredGacDem(); const unitLabel=state.gacFilters.unit?state.gacFilters.unit.split(' › ').pop():'Chọn trung đội';
+  $('#mainContent').innerHTML=`<div class="page-card"><div class="page-head"><h2>🌙 Gác đêm</h2><div class="page-actions"><div class="dropdown" id="gacUnitDropdown"><button class="dropdown-trigger light" onclick="toggleDropdown('gacUnitDropdown',event)"><span>🏛️</span><span class="label" title="${esc(state.gacFilters.unit)}">${esc(unitLabel)}</span><span class="caret">▼</span></button><div class="dropdown-panel" id="gacUnitPanel"></div></div><button class="btn btn-outline btn-sm" onclick="exportGacDemCSV()">⬇️ Xuất CSV</button><button class="btn btn-gold" onclick="openGacDemModal()">➕ Thêm ca gác</button></div></div><div class="stat-grid"><div class="stat-card"><div class="k">Tổng ca gác</div><div class="v">${filtered.length}</div></div><div class="stat-card"><div class="k">Trung đội đang gác</div><div class="v">${new Set(state.gacDem.map(g=>g.unit)).size}</div></div><div class="stat-card"><div class="k">Số ngày trực</div><div class="v">${new Set(filtered.map(r=>r.date)).size}</div></div><div class="stat-card"><div class="k">Lượt học viên gác</div><div class="v">${filtered.reduce((s,r)=>s+r.guards.split(',').map(x=>x.trim()).filter(Boolean).length,0)}</div></div></div><div class="filters"><div class="filter-field"><label>Từ ngày</label><input type="date" value="${state.gacFilters.from}" onchange="state.gacFilters.from=this.value;renderGacDem()"></div><div class="filter-field"><label>Đến ngày</label><input type="date" value="${state.gacFilters.to}" onchange="state.gacFilters.to=this.value;renderGacDem()"></div><div class="filter-field search"><label>Tìm kiếm</label><input type="text" id="gacSearch" placeholder="Tên học viên, trực ban, vị trí gác..." value="${esc(state.gacFilters.search)}" oninput="state.gacFilters.search=this.value;renderGacDem();const e=document.getElementById('gacSearch');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}"></div><div class="filter-field" style="justify-content:flex-end;min-width:auto;flex:0 0 auto"><label>&nbsp;</label><button class="btn btn-ghost btn-sm" onclick="state.gacFilters={from:'',to:'',unit:'',search:''};renderGacDem();toast('Đã xoá lọc')">✕ Xoá lọc</button></div></div>${filtered.length===0?`<div class="empty"><div class="ico">🌙</div><p>Không có ca gác đêm nào phù hợp.</p></div>`:`<div class="table-wrap"><table><thead><tr><th>STT</th><th>Ngày</th><th>Thời gian ca gác</th><th>Trung đội</th><th>Trực ban (Học viên)</th><th>Học viên trong ca gác</th><th>Vị trí</th><th>Ghi chú</th><th>Thao tác</th></tr></thead><tbody>${filtered.map((r,i)=>`<tr><td>${i+1}</td><td><b>${fmtDate(r.date)}</b></td><td><span class="badge badge-info">⏰ ${esc(r.startTime)} – ${esc(r.endTime)}</span></td><td style="font-size:12.5px">${esc(r.unit)}</td><td><b style="color:var(--green-800)">${esc(r.dutyStudent)}</b></td><td style="min-width:220px">${r.guards.split(',').map(g=>g.trim()).filter(Boolean).map(g=>`<span class="guard-chip">${esc(g)}</span>`).join('')}</td><td>${esc(r.location)||'—'}</td><td style="font-size:12.5px;color:#6b7280">${esc(r.note)||'—'}</td><td><button class="btn btn-ghost btn-sm" onclick="openGacDemModal(${r.id})">✏️</button><button class="btn btn-ghost btn-sm" onclick="deleteGacDem(${r.id})">🗑️</button></td></tr>`).join('')}</tbody></table></div>`}</div>`;
+  populateUnitTreePanel('gacUnitPanel','gacUnitDropdown',3,state.gacFilters.unit,(val)=>{state.gacFilters.unit=val;renderGacDem();},true);
+}
+function openGacDemModal(id){
+  state.editingId=id||null; const rec=id?state.gacDem.find(r=>r.id===id):null; const pl=getUnitsByDepth(3); const du=state.gacFilters.unit&&pl.includes(state.gacFilters.unit)?state.gacFilters.unit:pl[0];
+  $('#modalBox').innerHTML=`<div class="modal-head"><h3>${rec?'✏️ Sửa ca gác đêm':'➕ Thêm ca gác đêm'}</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body"><div class="form-grid"><div class="form-field"><label>Ngày trực <span class="req">*</span></label><input type="date" id="gDate" value="${rec?rec.date:new Date().toISOString().slice(0,10)}"></div><div class="form-field"><label>Vị trí gác</label><input type="text" id="gLocation" value="${rec?esc(rec.location):''}"></div><div class="form-field full"><label>Trung đội <span class="req">*</span></label><select id="gUnit">${pl.map(u=>`<option value="${esc(u)}" ${((rec&&rec.unit===u)||(!rec&&u===du))?'selected':''}>${esc(u)}</option>`).join('')}</select></div><div class="form-field"><label>Từ giờ <span class="req">*</span></label><input type="time" id="gStart" value="${rec?rec.startTime:'22:00'}"></div><div class="form-field"><label>Đến giờ <span class="req">*</span></label><input type="time" id="gEnd" value="${rec?rec.endTime:'00:00'}"></div><div class="form-field full"><label>Trực ban (Học viên) <span class="req">*</span></label><input type="text" id="gDuty" value="${rec?esc(rec.dutyStudent):''}"></div><div class="form-field full"><label>Danh sách học viên trong ca gác <span class="req">*</span></label><textarea id="gGuards">${rec?esc(rec.guards):''}</textarea></div><div class="form-field full"><label>Ghi chú</label><textarea id="gNote">${rec?esc(rec.note):''}</textarea></div></div></div><div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Huỷ</button><button class="btn btn-primary" onclick="saveGacDem()">💾 Lưu</button></div>`;
+  $('#modalBackdrop').classList.add('open');
+}
+window.openGacDemModal=openGacDemModal;
+function saveGacDem(){ const date=$('#gDate').value,startTime=$('#gStart').value,endTime=$('#gEnd').value,dutyStudent=$('#gDuty').value.trim(),guards=$('#gGuards').value.trim(); if(!date||!startTime||!endTime||!dutyStudent||!guards){toast('Nhập đầy đủ trường bắt buộc',true);return;} const obj={date,unit:$('#gUnit').value,startTime,endTime,dutyStudent,guards,location:$('#gLocation').value.trim(),note:$('#gNote').value.trim()}; if(state.editingId) Object.assign(state.gacDem.find(r=>r.id===state.editingId),obj); else state.gacDem.push({id:state.gacDem.length?Math.max(...state.gacDem.map(r=>r.id))+1:1,...obj}); saveStore('tttg_gacdem_v2',state.gacDem); closeModal(); renderGacDem(); toast('Đã lưu'); }
+window.saveGacDem=saveGacDem;
+function deleteGacDem(id){ if(!confirm('Xoá ca gác này?')) return; state.gacDem=state.gacDem.filter(r=>r.id!==id); saveStore('tttg_gacdem_v2',state.gacDem); renderGacDem(); toast('Đã xoá'); }
+window.deleteGacDem=deleteGacDem;
+function exportGacDemCSV(){ const rows=getFilteredGacDem(); if(!rows.length){toast('Không có dữ liệu',true);return;} const c=v=>`"${String(v??'').replace(/"/g,'""')}"`; downloadCSV([['STT','Ngày','Từ giờ','Đến giờ','Trung đội','Trực ban (Học viên)','Học viên trong ca','Vị trí','Ghi chú'].map(c).join(',')].concat(rows.map((r,i)=>[i+1,fmtDate(r.date),r.startTime,r.endTime,r.unit,r.dutyStudent,r.guards,r.location,r.note].map(c).join(','))).join('\n'),'lich-gac-dem.csv'); }
+window.exportGacDemCSV=exportGacDemCSV;
+
+/* =========================================================
+14. CHÍNH TRỊ › ĐOÀN THANH NIÊN & ĐẢNG
+   ========================================================= */
+function renderDoanThanhNien(){
+  $('#mainContent').innerHTML=`<div class="page-card"><div class="page-head"><h2><img src="logo-doan.png" alt="Logo Đoàn" class="title-logo"> Đoàn Thanh niên</h2></div><div class="news-grid">${YOUTH_ACTIVITIES.map(a=>`<div class="news-card" onclick="toast('Hoạt động: ${esc(a.tag)}')"><div class="news-thumb" style="background:${a.color}"><span class="tag">${esc(a.tag)}</span><span>${a.icon}</span></div><div class="news-body"><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><div class="news-meta"><span>📅 ${esc(a.date)}</span><span>Đoàn cơ sở</span></div></div></div>`).join('')}</div></div>`;
+}
+function renderDang(){
+  const renderBlock=(icon,title,items)=>`<div class="party-section"><h3>${icon} ${esc(title)}</h3>${items.map(it=>`<div class="party-item"><div class="pi-title">${esc(it.title)}</div><div class="pi-desc">${esc(it.desc)}</div><div class="pi-meta">📌 ${esc(it.meta)}</div></div>`).join('')}</div>`;
+  $('#mainContent').innerHTML=`<div class="page-card"><div class="page-head"><h2><img src="logo-dang.png" alt="Logo Đảng" class="title-logo"> Công tác Đảng</h2></div>${renderBlock('📰','1. Tin tức',PARTY_CONTENT.news)}${renderBlock('📚','2. Học tập chính trị & tư tưởng',PARTY_CONTENT.study)}${renderBlock('📑','3. Nghị quyết',PARTY_CONTENT.resolution)}${renderBlock('🧭','4. Phương hướng',PARTY_CONTENT.direction)}</div>`;
+}
+
+/* =========================================================
+15. MODAL & KHỞI TẠO
+   ========================================================= */
+function closeModal(){ $('#modalBackdrop').classList.remove('open'); state.editingId = null; }
+window.closeModal = closeModal;
+$('#modalBackdrop').addEventListener('click', e=>{ if(e.target.id==='modalBackdrop') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open')); } });
+
+renderUtilTree();
+renderCurrentPage();
+</script>
+</body>
+</html>
